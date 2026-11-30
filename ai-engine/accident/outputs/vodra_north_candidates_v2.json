@@ -1,0 +1,11 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\vodra_north_stride5.jsonl",
+  "sampled_frames_analyzed": 722,
+  "filtered_close_interactions": 0,
+  "sustained_stop_events": 0,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [],
+  "sample_close_interactions": []
+}

@@ -1,0 +1,17 @@
+{
+  "dataset_dir": "D:\\AEON\\datasets\\crash_validation",
+  "vid_stride": 3,
+  "total_videos": 1,
+  "total_correlated_incidents": 1,
+  "videos": [
+    {
+      "video": "car crash.mp4",
+      "fps": 30.0,
+      "sampled_frames": 77,
+      "close_interactions": 2,
+      "sustained_stops": 2,
+      "correlated_incidents": 1,
+      "candidates_file": "D:\\AEON\\ai-engine\\accident\\outputs\\car crash_candidates.json"
+    }
+  ]
+}

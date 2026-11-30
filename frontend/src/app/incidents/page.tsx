@@ -153,6 +153,38 @@ function getSavedReviews(): Record<string, SavedReview> {
   }
 }
 
+const API_BASE = process.env.NEXT_PUBLIC_AEON_API_URL || "http://127.0.0.1:8000";
+
+async function syncReviewToBackend(
+  incidentId: string,
+  payload: { review: ReviewState; status: IncidentStatus; note: string }
+): Promise<void> {
+  try {
+    await fetch(`${API_BASE}/api/incidents/${encodeURIComponent(incidentId)}/review`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    // Fallback to localStorage when backend server is offline.
+  }
+}
+
+async function logNotifyToBackend(
+  incidentId: string,
+  payload: { channel: string; note: string }
+): Promise<void> {
+  try {
+    await fetch(`${API_BASE}/api/incidents/${encodeURIComponent(incidentId)}/notify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    // Fallback to localStorage when backend server is offline.
+  }
+}
+
 function saveReviews(reviews: Record<string, SavedReview>) {
   try {
     localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(reviews));
@@ -181,32 +213,77 @@ export default function IncidentsPage() {
   const [showResponse, setShowResponse] = useState(false);
   const [preparedResponseIds, setPreparedResponseIds] = useState<string[]>([]);
   const [showEvidence, setShowEvidence] = useState(false);
+  const [evidenceError, setEvidenceError] = useState(false);
   const [storageReady, setStorageReady] = useState(false);
 
-  // Restore saved decisions, notes and response summaries.
+  // Restore saved decisions/notes and hydrate live AI-engine candidates from FastAPI.
   useEffect(() => {
     const savedResponses = getSavedResponses();
     const savedReviews = getSavedReviews();
 
     setPreparedResponseIds(savedResponses);
 
-    setIncidents((current) =>
-      current.map((incident) => {
-        const saved = savedReviews[incident.id];
+    const baseIncidents = initialIncidents.map((incident) => {
+      const saved = savedReviews[incident.id];
+      if (!saved) return incident;
+      return {
+        ...incident,
+        review: saved.review,
+        status: saved.status,
+      };
+    });
 
-        if (!saved) return incident;
-
-        return {
-          ...incident,
-          review: saved.review,
-          status: saved.status,
-        };
-      })
-    );
-
-    setReviewNote(savedReviews[initialIncidents[0].id]?.note ?? "");
+    setIncidents(baseIncidents);
+    setReviewNote(savedReviews[baseIncidents[0]?.id]?.note ?? "");
     setStorageReady(true);
+
+    let active = true;
+    fetch(`${API_BASE}/api/incidents`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.incidents) || data.incidents.length === 0) {
+          return;
+        }
+        const merged: Incident[] = data.incidents.map(
+          (item: Partial<Incident> & { id: string; reviewNote?: string }) => {
+            const saved = savedReviews[item.id];
+            return {
+              id: item.id,
+              type: item.type ?? "Candidate signal",
+              location: item.location ?? "Sampled input",
+              time: item.time ?? "00:00:00",
+              confidence: typeof item.confidence === "number" ? item.confidence : 75,
+              status: (saved?.status ?? item.status ?? "ACTIVE") as IncidentStatus,
+              severity: (item.severity ?? "HIGH") as Incident["severity"],
+              coordinates:
+                Array.isArray(item.coordinates) && item.coordinates.length === 2
+                  ? [Number(item.coordinates[0]), Number(item.coordinates[1])]
+                  : [77.5946, 12.9716],
+              description: item.description ?? "Candidate signal for human review.",
+              camera: item.camera ?? "AI-01",
+              cameraName: item.cameraName ?? "Sample Clip",
+              objects: Array.isArray(item.objects) ? item.objects : ["vehicle"],
+              review: (saved?.review ?? item.review ?? "PENDING REVIEW") as ReviewState,
+            };
+          }
+        );
+        setIncidents(merged);
+        setSelectedId((prev) => (merged.some((m) => m.id === prev) ? prev : merged[0].id));
+        const firstNote = savedReviews[merged[0].id]?.note ?? data.incidents[0]?.reviewNote ?? "";
+        setReviewNote(firstNote);
+      })
+      .catch(() => {
+        // Keep local/initial incidents if FastAPI is not running.
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
+
+  useEffect(() => {
+    setEvidenceError(false);
+  }, [selectedId]);
 
   const selected =
     incidents.find((item) => item.id === selectedId) ?? incidents[0];
@@ -251,6 +328,7 @@ export default function IncidentsPage() {
       },
     };
 
+    void syncReviewToBackend(selected.id, { review: existing?.review ?? selected.review, status: existing?.status ?? selected.status, note });
     if (!saveReviews(updatedReviews)) {
       setNotice("Unable to save notes. Check your browser storage settings.");
     }
@@ -274,6 +352,7 @@ export default function IncidentsPage() {
       },
     };
 
+    void syncReviewToBackend(selected.id, { review, status, note: reviewNote });
     if (!saveReviews(updatedReviews)) {
       setNotice("Unable to save the operator decision. Check browser storage.");
       return;
@@ -530,12 +609,18 @@ export default function IncidentsPage() {
             <div className="ir-evidence-grid">
               <div className="ir-evidence-card">
                 <EvidenceVisual />
-                <div className="ir-evidence-caption">
-                  <span><Radio size={12} /> DEMO EVIDENCE PREVIEW</span>
-                  <button onClick={() => setShowEvidence(true)}>
-                    INSPECT EVIDENCE <ArrowUpRight size={13} />
-                  </button>
-                </div>
+                <div className="ir-preview-media">
+        {!evidenceError ? (
+          <img
+            src={`${API_BASE}/api/evidence/${encodeURIComponent(selected.id)}`}
+            alt={`Annotated evidence snapshot for ${selected.id}`}
+            onError={() => setEvidenceError(true)}
+            style={{ width: "100%", maxHeight: "360px", objectFit: "contain", borderRadius: "6px" }}
+          />
+        ) : (
+          <div className="ir-preview-placeholder">DEMO EVIDENCE PREVIEW</div>
+        )}
+      </div>
               </div>
 
               <div className="ir-ai-card">
@@ -581,7 +666,7 @@ export default function IncidentsPage() {
               <span className="ir-kicker">AI EVENT SUMMARY</span>
               <p>{selected.description}</p>
               <div className="ir-object-tags">
-                {selected.objects.map((object) => <span key={object}>{object}</span>)}
+                {selected.objects.map((object, idx) => <span key={`${object}-${idx}`}>{object}</span>)}
               </div>
             </div>
 

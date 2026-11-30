@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -33,6 +33,8 @@ import {
   X,
   Zap,
 } from "lucide-react";
+
+const API_BASE = process.env.NEXT_PUBLIC_AEON_API_URL || "http://127.0.0.1:8000";
 
 type CameraStatus = "ONLINE" | "STANDBY" | "OFFLINE";
 
@@ -288,12 +290,46 @@ function CameraFeed({
   );
 }
 
+
+async function runAeonAnalysis(clip?: string): Promise<{ ok: boolean; message: string }> {
+  try {
+    const res = await fetch(`${API_BASE}/api/analyze`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(clip ? { clip } : {}),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { ok: false, message: data?.detail?.status || "Pipeline run returned an error." };
+    }
+    return { ok: true, message: `Analysis ${data?.status || "completed"}. Open Incident Registry to review.` };
+  } catch {
+    return { ok: false, message: "Could not reach backend at http://127.0.0.1:8000." };
+  }
+}
+
 export default function VisionNetworkPage() {
   const [cameras, setCameras] = useState(initialCameras);
   const [selectedCamera, setSelectedCamera] = useState("CAM-001");
   const [filter, setFilter] = useState("ALL");
   const [search, setSearch] = useState("");
   const [showActivity, setShowActivity] = useState(true);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisStatus, setAnalysisStatus] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [isUploadingDetect, setIsUploadingDetect] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [snapshotBust, setSnapshotBust] = useState<number>(0);
+  const [uploadResult, setUploadResult] = useState<{
+    crash_detected: boolean;
+    filename: string;
+    confidence_pct: number;
+    moment: string | number;
+    sampled_frame_index: number | null;
+    candidates_count: number;
+    screenshot_url: string;
+  } | null>(null);
   const [showControls, setShowControls] = useState(false);
   const [expandedCamera, setExpandedCamera] = useState(false);
 
@@ -310,6 +346,42 @@ export default function VisionNetworkPage() {
     (sum, camera) => sum + camera.detections,
     0,
   );
+
+  const handleRunAnalysis = async () => {
+    setIsAnalyzing(true);
+    setAnalysisStatus("Running tracking, candidate correlation, and evidence export...");
+    const result = await runAeonAnalysis();
+    setAnalysisStatus(result.message);
+    setIsAnalyzing(false);
+  };
+
+  const handleUploadDetect = async () => {
+    if (!uploadFile) {
+      setUploadError("Select a video file first.");
+      return;
+    }
+    setUploadError(null);
+    setIsUploadingDetect(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", uploadFile);
+      const res = await fetch(`${API_BASE}/api/upload-detect`, {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setUploadError(data?.detail || "Video crash detection failed.");
+      } else {
+        setSnapshotBust(Date.now());
+        setUploadResult(data);
+      }
+    } catch {
+      setUploadError("Could not reach backend at http://127.0.0.1:8000.");
+    } finally {
+      setIsUploadingDetect(false);
+    }
+  };
 
   const filteredCameras = useMemo(() => {
     return cameras.filter((camera) => {
@@ -1657,6 +1729,14 @@ export default function VisionNetworkPage() {
               CONTROLS
             </button>
             <button
+              className="vision-button"
+              onClick={handleRunAnalysis}
+              disabled={isAnalyzing}
+            >
+              <Zap size={14} />
+              {isAnalyzing ? "ANALYZING..." : "RUN AI ANALYSIS"}
+            </button>
+            <button
               className="vision-button vision-button-primary"
               onClick={() => setShowActivity(!showActivity)}
             >
@@ -1664,6 +1744,139 @@ export default function VisionNetworkPage() {
               {showActivity ? "HIDE ACTIVITY" : "SHOW ACTIVITY"}
             </button>
           </div>
+        </section>
+
+        {analysisStatus && (
+          <div
+            style={{
+              marginBottom: "14px",
+              padding: "10px 14px",
+              border: "1px solid var(--v-border)",
+              background: "#10181d",
+              fontSize: "12px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "12px",
+            }}
+          >
+            <span>{analysisStatus}</span>
+            <Link href="/incidents" style={{ color: "var(--v-cyan)", textDecoration: "underline" }}>
+              OPEN INCIDENTS -&gt;
+            </Link>
+          </div>
+        )}
+
+        <section
+          style={{
+            marginBottom: "16px",
+            padding: "16px 18px",
+            border: "1px solid var(--v-border)",
+            background: "#0d151a",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "12px",
+              marginBottom: "12px",
+            }}
+          >
+            <div>
+              <div style={{ fontSize: "12px", fontWeight: 600, letterSpacing: "0.06em" }}>
+                LIVE JUDGE UPLOAD ? CRASH MOMENT DETECTION
+              </div>
+              <div style={{ fontSize: "11px", color: "#87969a", marginTop: "3px" }}>
+                Upload a video clip to detect car crash candidates and capture the exact crash-moment snapshot.
+              </div>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px" }}>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="*/*"
+                onChange={(e) => {
+                  const chosen = e.target.files?.[0] ?? null;
+                  setUploadError(null);
+                  setUploadResult(null);
+                  setUploadFile(chosen);
+                }}
+                style={{ display: "none" }}
+              />
+              <button
+                type="button"
+                className="vision-button"
+                onClick={() => {
+                  setUploadError(null);
+                  fileInputRef.current?.click();
+                }}
+                style={{ position: "relative", zIndex: 5 }}
+              >
+                CHOOSE VIDEO FILE
+              </button>
+              <span style={{ fontSize: "12px", color: "#cdd8dc" }}>
+                {uploadFile ? uploadFile.name : "No file chosen"}
+              </span>
+              <button
+                type="button"
+                className="vision-button vision-button-primary"
+                onClick={handleUploadDetect}
+                disabled={isUploadingDetect || !uploadFile}
+              >
+                {isUploadingDetect ? "DETECTING..." : "DETECT CRASH FROM VIDEO"}
+              </button>
+            </div>
+          </div>
+
+          {uploadError && (
+            <div style={{ fontSize: "12px", color: "#ff7b7b", marginBottom: "10px" }}>
+              {uploadError}
+            </div>
+          )}
+
+          {uploadResult && (
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: "16px",
+                alignItems: "start",
+                paddingTop: "12px",
+                borderTop: "1px solid var(--v-border)",
+              }}
+            >
+              <div>
+                <div style={{ fontSize: "13px", fontWeight: 700, marginBottom: "8px" }}>
+                  {uploadResult.crash_detected ? "CRASH DETECTED" : "NO CRASH DETECTED"}
+                </div>
+                <div style={{ fontSize: "12px", lineHeight: 1.7, color: "#c2cfd4" }}>
+                  <div>File: {uploadResult.filename}</div>
+                  <div>Moment: {String(uploadResult.moment)}</div>
+                  <div>Confidence: {uploadResult.confidence_pct}%</div>
+                  <div>Correlated Candidates: {uploadResult.candidates_count}</div>
+                </div>
+              </div>
+              <div>
+                <div style={{ fontSize: "11px", color: "#87969a", marginBottom: "6px" }}>
+                  CRASH MOMENT SCREENSHOT
+                </div>
+                <img
+                  src={snapshotBust ? `${uploadResult.screenshot_url}?t=${snapshotBust}` : uploadResult.screenshot_url}
+                  alt={`Crash moment frame for ${uploadResult.filename}`}
+                  style={{
+                    width: "100%",
+                    maxHeight: "300px",
+                    objectFit: "contain",
+                    border: "1px solid var(--v-border)",
+                    background: "#070b0e",
+                  }}
+                />
+              </div>
+            </div>
+          )}
         </section>
 
         <section className="vision-metrics">

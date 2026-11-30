@@ -35,6 +35,8 @@ import {
   Zap,
 } from "lucide-react";
 
+const API_BASE = process.env.NEXT_PUBLIC_AEON_API_URL || "http://127.0.0.1:8000";
+
 type IncidentStatus = "ACTIVE" | "VERIFYING" | "RESOLVED";
 
 type Incident = {

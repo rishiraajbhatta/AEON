@@ -1,0 +1,87 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\talaimari_weast_stride5.jsonl",
+  "sampled_frames_analyzed": 1021,
+  "filtered_close_interactions": 2,
+  "sustained_stop_events": 6,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 43,
+      "class": "car",
+      "stop_start_frame": 180,
+      "stop_end_frame": 184,
+      "entry_speed_px_per_step": 2.96,
+      "avg_stopped_speed": 1.97
+    },
+    {
+      "track_id": 106,
+      "class": "car",
+      "stop_start_frame": 357,
+      "stop_end_frame": 360,
+      "entry_speed_px_per_step": 4.21,
+      "avg_stopped_speed": 1.31
+    },
+    {
+      "track_id": 130,
+      "class": "car",
+      "stop_start_frame": 439,
+      "stop_end_frame": 442,
+      "entry_speed_px_per_step": 3.44,
+      "avg_stopped_speed": 1.35
+    },
+    {
+      "track_id": 258,
+      "class": "car",
+      "stop_start_frame": 943,
+      "stop_end_frame": 946,
+      "entry_speed_px_per_step": 3.84,
+      "avg_stopped_speed": 1.65
+    },
+    {
+      "track_id": 259,
+      "class": "person",
+      "stop_start_frame": 947,
+      "stop_end_frame": 950,
+      "entry_speed_px_per_step": 3.14,
+      "avg_stopped_speed": 1.65
+    },
+    {
+      "track_id": 289,
+      "class": "person",
+      "stop_start_frame": 1012,
+      "stop_end_frame": 1015,
+      "entry_speed_px_per_step": 8.32,
+      "avg_stopped_speed": 1.35
+    }
+  ],
+  "sample_close_interactions": [
+    {
+      "sampled_frame_index": 241,
+      "track_ids": [
+        69,
+        75
+      ],
+      "classes": [
+        "car",
+        "person"
+      ],
+      "center_dist_px": 50.5,
+      "iou": 0.335
+    },
+    {
+      "sampled_frame_index": 242,
+      "track_ids": [
+        69,
+        75
+      ],
+      "classes": [
+        "car",
+        "person"
+      ],
+      "center_dist_px": 55.1,
+      "iou": 0.383
+    }
+  ]
+}

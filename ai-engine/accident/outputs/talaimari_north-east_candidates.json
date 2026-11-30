@@ -1,0 +1,60 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\talaimari_north-east_stride5.jsonl",
+  "sampled_frames_analyzed": 1022,
+  "filtered_close_interactions": 0,
+  "sustained_stop_events": 6,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 22,
+      "class": "truck",
+      "stop_start_frame": 78,
+      "stop_end_frame": 81,
+      "entry_speed_px_per_step": 5.68,
+      "avg_stopped_speed": 1.54
+    },
+    {
+      "track_id": 50,
+      "class": "truck",
+      "stop_start_frame": 149,
+      "stop_end_frame": 152,
+      "entry_speed_px_per_step": 5.23,
+      "avg_stopped_speed": 1.52
+    },
+    {
+      "track_id": 75,
+      "class": "truck",
+      "stop_start_frame": 266,
+      "stop_end_frame": 269,
+      "entry_speed_px_per_step": 4.55,
+      "avg_stopped_speed": 0.99
+    },
+    {
+      "track_id": 126,
+      "class": "person",
+      "stop_start_frame": 664,
+      "stop_end_frame": 667,
+      "entry_speed_px_per_step": 2.6,
+      "avg_stopped_speed": 1.2
+    },
+    {
+      "track_id": 147,
+      "class": "person",
+      "stop_start_frame": 761,
+      "stop_end_frame": 764,
+      "entry_speed_px_per_step": 10.02,
+      "avg_stopped_speed": 1.9
+    },
+    {
+      "track_id": 157,
+      "class": "person",
+      "stop_start_frame": 802,
+      "stop_end_frame": 805,
+      "entry_speed_px_per_step": 2.56,
+      "avg_stopped_speed": 1.2
+    }
+  ],
+  "sample_close_interactions": []
+}

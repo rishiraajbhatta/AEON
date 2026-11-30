@@ -1,0 +1,108 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\vodra_weast_stride5.jsonl",
+  "sampled_frames_analyzed": 722,
+  "filtered_close_interactions": 0,
+  "sustained_stop_events": 12,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 39,
+      "class": "car",
+      "stop_start_frame": 103,
+      "stop_end_frame": 106,
+      "entry_speed_px_per_step": 5.3,
+      "avg_stopped_speed": 1.87
+    },
+    {
+      "track_id": 62,
+      "class": "person",
+      "stop_start_frame": 207,
+      "stop_end_frame": 210,
+      "entry_speed_px_per_step": 4.27,
+      "avg_stopped_speed": 1.06
+    },
+    {
+      "track_id": 71,
+      "class": "person",
+      "stop_start_frame": 228,
+      "stop_end_frame": 231,
+      "entry_speed_px_per_step": 2.62,
+      "avg_stopped_speed": 1.44
+    },
+    {
+      "track_id": 106,
+      "class": "person",
+      "stop_start_frame": 428,
+      "stop_end_frame": 431,
+      "entry_speed_px_per_step": 3.92,
+      "avg_stopped_speed": 1.83
+    },
+    {
+      "track_id": 109,
+      "class": "person",
+      "stop_start_frame": 450,
+      "stop_end_frame": 453,
+      "entry_speed_px_per_step": 2.31,
+      "avg_stopped_speed": 1.5
+    },
+    {
+      "track_id": 139,
+      "class": "person",
+      "stop_start_frame": 555,
+      "stop_end_frame": 558,
+      "entry_speed_px_per_step": 4.4,
+      "avg_stopped_speed": 1.53
+    },
+    {
+      "track_id": 162,
+      "class": "person",
+      "stop_start_frame": 573,
+      "stop_end_frame": 576,
+      "entry_speed_px_per_step": 3.05,
+      "avg_stopped_speed": 1.38
+    },
+    {
+      "track_id": 171,
+      "class": "person",
+      "stop_start_frame": 576,
+      "stop_end_frame": 579,
+      "entry_speed_px_per_step": 1.56,
+      "avg_stopped_speed": 1.01
+    },
+    {
+      "track_id": 205,
+      "class": "person",
+      "stop_start_frame": 657,
+      "stop_end_frame": 660,
+      "entry_speed_px_per_step": 2.51,
+      "avg_stopped_speed": 1.23
+    },
+    {
+      "track_id": 206,
+      "class": "person",
+      "stop_start_frame": 689,
+      "stop_end_frame": 692,
+      "entry_speed_px_per_step": 3.44,
+      "avg_stopped_speed": 1.36
+    },
+    {
+      "track_id": 210,
+      "class": "person",
+      "stop_start_frame": 673,
+      "stop_end_frame": 676,
+      "entry_speed_px_per_step": 1.53,
+      "avg_stopped_speed": 1.44
+    },
+    {
+      "track_id": 211,
+      "class": "person",
+      "stop_start_frame": 687,
+      "stop_end_frame": 690,
+      "entry_speed_px_per_step": 5.95,
+      "avg_stopped_speed": 1.55
+    }
+  ],
+  "sample_close_interactions": []
+}

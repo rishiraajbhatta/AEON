@@ -1,0 +1,68 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\talaimari_nw_stride5.jsonl",
+  "sampled_frames_analyzed": 1021,
+  "filtered_close_interactions": 3,
+  "sustained_stop_events": 2,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 57,
+      "class": "truck",
+      "stop_start_frame": 288,
+      "stop_end_frame": 291,
+      "entry_speed_px_per_step": 10.03,
+      "avg_stopped_speed": 1.33
+    },
+    {
+      "track_id": 60,
+      "class": "truck",
+      "stop_start_frame": 357,
+      "stop_end_frame": 360,
+      "entry_speed_px_per_step": 11.44,
+      "avg_stopped_speed": 1.65
+    }
+  ],
+  "sample_close_interactions": [
+    {
+      "sampled_frame_index": 921,
+      "track_ids": [
+        112,
+        122
+      ],
+      "classes": [
+        "truck",
+        "car"
+      ],
+      "center_dist_px": 44.8,
+      "iou": 0.271
+    },
+    {
+      "sampled_frame_index": 1007,
+      "track_ids": [
+        112,
+        132
+      ],
+      "classes": [
+        "person",
+        "car"
+      ],
+      "center_dist_px": 55.1,
+      "iou": 0.264
+    },
+    {
+      "sampled_frame_index": 1010,
+      "track_ids": [
+        112,
+        132
+      ],
+      "classes": [
+        "person",
+        "car"
+      ],
+      "center_dist_px": 17.1,
+      "iou": 0.255
+    }
+  ]
+}

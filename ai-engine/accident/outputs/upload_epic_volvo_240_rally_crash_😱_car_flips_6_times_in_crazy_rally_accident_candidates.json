@@ -1,0 +1,60 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\upload_epic_volvo_240_rally_crash_\ud83d\ude31_car_flips_6_times_in_crazy_rally_accident_stride3.jsonl",
+  "sampled_frames_analyzed": 97,
+  "filtered_close_interactions": 3,
+  "sustained_stop_events": 1,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 1,
+      "class": "car",
+      "stop_start_frame": 91,
+      "stop_end_frame": 94,
+      "entry_speed_px_per_step": 2.86,
+      "avg_stopped_speed": 1.94
+    }
+  ],
+  "sample_close_interactions": [
+    {
+      "sampled_frame_index": 20,
+      "track_ids": [
+        1,
+        5
+      ],
+      "classes": [
+        "truck",
+        "car"
+      ],
+      "center_dist_px": 15.1,
+      "iou": 0.627
+    },
+    {
+      "sampled_frame_index": 21,
+      "track_ids": [
+        1,
+        5
+      ],
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "center_dist_px": 11.1,
+      "iou": 0.709
+    },
+    {
+      "sampled_frame_index": 22,
+      "track_ids": [
+        1,
+        5
+      ],
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "center_dist_px": 10.3,
+      "iou": 0.78
+    }
+  ]
+}

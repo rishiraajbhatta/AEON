@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -36,6 +36,8 @@ import {
   Pie,
   Cell,
 } from "recharts";
+
+const API_BASE = process.env.NEXT_PUBLIC_AEON_API_URL || "http://127.0.0.1:8000";
 
 const navItems = [
   { label: "Command Centre", href: "/command" },
@@ -171,8 +173,31 @@ function MetricCard({
   );
 }
 
+function useLiveSummary() {
+
+  const [liveSummary, setLiveSummary] = useState<{
+    total_incidents?: number;
+    pending_review?: number;
+    verified?: number;
+    false_positives?: number;
+    average_confidence?: number;
+  } | null>(null);
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE}/api/summary`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (active && d) setLiveSummary(d);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+  return liveSummary;
+}
+
 export default function UrbanInsightsPage() {
   const [period, setPeriod] = useState("24 HOURS");
+  const liveSummary = useLiveSummary();
 
   return (
     <main className="urban-insights">
@@ -936,14 +961,18 @@ export default function UrbanInsightsPage() {
         <section className="ui-metrics">
           <MetricCard
             label="TOTAL INCIDENTS"
-            value="186"
+            value={liveSummary?.total_incidents !== undefined ? String(liveSummary.total_incidents) : "186"}
             foot="RECORDED EVENTS"
             icon={<AlertTriangle />}
             change="+12.4%"
           />
           <MetricCard
             label="VERIFICATION RATE"
-            value="76.3%"
+            value={
+              liveSummary?.total_incidents
+                ? `${(((liveSummary.verified ?? 0) / liveSummary.total_incidents) * 100).toFixed(1)}%`
+                : "76.3%"
+            }
             foot="OPERATOR CONFIRMED"
             icon={<CheckCircle2 />}
             change="+4.8%"

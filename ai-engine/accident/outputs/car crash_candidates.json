@@ -1,0 +1,81 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\car crash_stride3.jsonl",
+  "sampled_frames_analyzed": 77,
+  "filtered_close_interactions": 2,
+  "sustained_stop_events": 2,
+  "correlated_incident_candidates": 1,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [
+    {
+      "sampled_frame_index": 58,
+      "track_ids": [
+        4,
+        15
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "iou": 0.078,
+      "center_dist_px": 24.8,
+      "associated_stops": [
+        {
+          "track_id": 4,
+          "class": "car",
+          "stop_start_frame": 33,
+          "stop_end_frame": 37,
+          "entry_speed_px_per_step": 3.1,
+          "avg_stopped_speed": 1.15
+        }
+      ],
+      "priority": "high_priority_review",
+      "video_timestamp": "00:05.70"
+    }
+  ],
+  "sustained_stops": [
+    {
+      "track_id": 2,
+      "class": "car",
+      "stop_start_frame": 11,
+      "stop_end_frame": 14,
+      "entry_speed_px_per_step": 1.62,
+      "avg_stopped_speed": 2.03
+    },
+    {
+      "track_id": 4,
+      "class": "car",
+      "stop_start_frame": 33,
+      "stop_end_frame": 37,
+      "entry_speed_px_per_step": 3.1,
+      "avg_stopped_speed": 1.15
+    }
+  ],
+  "sample_close_interactions": [
+    {
+      "sampled_frame_index": 58,
+      "track_ids": [
+        4,
+        15
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 24.8,
+      "iou": 0.078
+    },
+    {
+      "sampled_frame_index": 59,
+      "track_ids": [
+        4,
+        15
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 23.8,
+      "iou": 0.071
+    }
+  ]
+}

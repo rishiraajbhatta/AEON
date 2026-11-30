@@ -1,0 +1,119 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\talaimari_north-weast_stride5.jsonl",
+  "sampled_frames_analyzed": 1021,
+  "filtered_close_interactions": 2,
+  "sustained_stop_events": 10,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 3,
+      "class": "truck",
+      "stop_start_frame": 20,
+      "stop_end_frame": 23,
+      "entry_speed_px_per_step": 1.58,
+      "avg_stopped_speed": 1.6
+    },
+    {
+      "track_id": 4,
+      "class": "motorcycle",
+      "stop_start_frame": 25,
+      "stop_end_frame": 29,
+      "entry_speed_px_per_step": 2.62,
+      "avg_stopped_speed": 1.3
+    },
+    {
+      "track_id": 22,
+      "class": "truck",
+      "stop_start_frame": 105,
+      "stop_end_frame": 108,
+      "entry_speed_px_per_step": 2.83,
+      "avg_stopped_speed": 1.37
+    },
+    {
+      "track_id": 37,
+      "class": "truck",
+      "stop_start_frame": 122,
+      "stop_end_frame": 125,
+      "entry_speed_px_per_step": 2.59,
+      "avg_stopped_speed": 0.91
+    },
+    {
+      "track_id": 57,
+      "class": "truck",
+      "stop_start_frame": 248,
+      "stop_end_frame": 251,
+      "entry_speed_px_per_step": 4.36,
+      "avg_stopped_speed": 1.68
+    },
+    {
+      "track_id": 60,
+      "class": "truck",
+      "stop_start_frame": 296,
+      "stop_end_frame": 299,
+      "entry_speed_px_per_step": 4.2,
+      "avg_stopped_speed": 1.38
+    },
+    {
+      "track_id": 99,
+      "class": "motorcycle",
+      "stop_start_frame": 484,
+      "stop_end_frame": 487,
+      "entry_speed_px_per_step": 1.71,
+      "avg_stopped_speed": 1.05
+    },
+    {
+      "track_id": 108,
+      "class": "truck",
+      "stop_start_frame": 773,
+      "stop_end_frame": 776,
+      "entry_speed_px_per_step": 2.55,
+      "avg_stopped_speed": 1.62
+    },
+    {
+      "track_id": 112,
+      "class": "truck",
+      "stop_start_frame": 804,
+      "stop_end_frame": 807,
+      "entry_speed_px_per_step": 1.86,
+      "avg_stopped_speed": 0.67
+    },
+    {
+      "track_id": 120,
+      "class": "person",
+      "stop_start_frame": 935,
+      "stop_end_frame": 938,
+      "entry_speed_px_per_step": 2.76,
+      "avg_stopped_speed": 1.56
+    }
+  ],
+  "sample_close_interactions": [
+    {
+      "sampled_frame_index": 1007,
+      "track_ids": [
+        112,
+        132
+      ],
+      "classes": [
+        "person",
+        "car"
+      ],
+      "center_dist_px": 55.1,
+      "iou": 0.264
+    },
+    {
+      "sampled_frame_index": 1010,
+      "track_ids": [
+        112,
+        132
+      ],
+      "classes": [
+        "person",
+        "car"
+      ],
+      "center_dist_px": 17.1,
+      "iou": 0.255
+    }
+  ]
+}

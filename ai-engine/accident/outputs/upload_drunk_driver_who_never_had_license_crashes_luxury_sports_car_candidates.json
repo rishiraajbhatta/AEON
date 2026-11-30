@@ -1,0 +1,409 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\upload_drunk_driver_who_never_had_license_crashes_luxury_sports_car_stride3.jsonl",
+  "sampled_frames_analyzed": 171,
+  "filtered_close_interactions": 16,
+  "sustained_stop_events": 6,
+  "correlated_incident_candidates": 5,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [
+    {
+      "sampled_frame_index": 118,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "iou": 0.133,
+      "center_dist_px": 38.6,
+      "associated_stops": [
+        {
+          "track_id": 3,
+          "class": "car",
+          "stop_start_frame": 102,
+          "stop_end_frame": 105,
+          "entry_speed_px_per_step": 2.15,
+          "avg_stopped_speed": 1.52
+        },
+        {
+          "track_id": 28,
+          "class": "car",
+          "stop_start_frame": 132,
+          "stop_end_frame": 135,
+          "entry_speed_px_per_step": 3.16,
+          "avg_stopped_speed": 0.99
+        }
+      ],
+      "priority": "high_priority_review"
+    },
+    {
+      "sampled_frame_index": 119,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "iou": 0.123,
+      "center_dist_px": 36.3,
+      "associated_stops": [
+        {
+          "track_id": 3,
+          "class": "car",
+          "stop_start_frame": 102,
+          "stop_end_frame": 105,
+          "entry_speed_px_per_step": 2.15,
+          "avg_stopped_speed": 1.52
+        },
+        {
+          "track_id": 28,
+          "class": "car",
+          "stop_start_frame": 132,
+          "stop_end_frame": 135,
+          "entry_speed_px_per_step": 3.16,
+          "avg_stopped_speed": 0.99
+        }
+      ],
+      "priority": "high_priority_review"
+    },
+    {
+      "sampled_frame_index": 120,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "iou": 0.122,
+      "center_dist_px": 32.8,
+      "associated_stops": [
+        {
+          "track_id": 3,
+          "class": "car",
+          "stop_start_frame": 102,
+          "stop_end_frame": 105,
+          "entry_speed_px_per_step": 2.15,
+          "avg_stopped_speed": 1.52
+        },
+        {
+          "track_id": 28,
+          "class": "car",
+          "stop_start_frame": 132,
+          "stop_end_frame": 135,
+          "entry_speed_px_per_step": 3.16,
+          "avg_stopped_speed": 0.99
+        }
+      ],
+      "priority": "high_priority_review"
+    },
+    {
+      "sampled_frame_index": 122,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "iou": 0.06,
+      "center_dist_px": 33.5,
+      "associated_stops": [
+        {
+          "track_id": 3,
+          "class": "car",
+          "stop_start_frame": 102,
+          "stop_end_frame": 105,
+          "entry_speed_px_per_step": 2.15,
+          "avg_stopped_speed": 1.52
+        },
+        {
+          "track_id": 28,
+          "class": "car",
+          "stop_start_frame": 132,
+          "stop_end_frame": 135,
+          "entry_speed_px_per_step": 3.16,
+          "avg_stopped_speed": 0.99
+        }
+      ],
+      "priority": "high_priority_review"
+    },
+    {
+      "sampled_frame_index": 138,
+      "track_ids": [
+        1,
+        27
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "iou": 0.07,
+      "center_dist_px": 30.7,
+      "associated_stops": [
+        {
+          "track_id": 27,
+          "class": "car",
+          "stop_start_frame": 113,
+          "stop_end_frame": 116,
+          "entry_speed_px_per_step": 1.92,
+          "avg_stopped_speed": 1.27
+        }
+      ],
+      "priority": "high_priority_review"
+    }
+  ],
+  "sustained_stops": [
+    {
+      "track_id": 1,
+      "class": "car",
+      "stop_start_frame": 25,
+      "stop_end_frame": 28,
+      "entry_speed_px_per_step": 1.56,
+      "avg_stopped_speed": 1.36
+    },
+    {
+      "track_id": 3,
+      "class": "car",
+      "stop_start_frame": 102,
+      "stop_end_frame": 105,
+      "entry_speed_px_per_step": 2.15,
+      "avg_stopped_speed": 1.52
+    },
+    {
+      "track_id": 5,
+      "class": "car",
+      "stop_start_frame": 38,
+      "stop_end_frame": 41,
+      "entry_speed_px_per_step": 1.5,
+      "avg_stopped_speed": 0.71
+    },
+    {
+      "track_id": 27,
+      "class": "car",
+      "stop_start_frame": 113,
+      "stop_end_frame": 116,
+      "entry_speed_px_per_step": 1.92,
+      "avg_stopped_speed": 1.27
+    },
+    {
+      "track_id": 28,
+      "class": "car",
+      "stop_start_frame": 132,
+      "stop_end_frame": 135,
+      "entry_speed_px_per_step": 3.16,
+      "avg_stopped_speed": 0.99
+    },
+    {
+      "track_id": 29,
+      "class": "car",
+      "stop_start_frame": 131,
+      "stop_end_frame": 135,
+      "entry_speed_px_per_step": 1.55,
+      "avg_stopped_speed": 0.93
+    }
+  ],
+  "sample_close_interactions": [
+    {
+      "sampled_frame_index": 60,
+      "track_ids": [
+        1,
+        13
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 17.0,
+      "iou": 0.18
+    },
+    {
+      "sampled_frame_index": 75,
+      "track_ids": [
+        17,
+        19
+      ],
+      "classes": [
+        "truck",
+        "car"
+      ],
+      "center_dist_px": 0.4,
+      "iou": 0.758
+    },
+    {
+      "sampled_frame_index": 76,
+      "track_ids": [
+        17,
+        19
+      ],
+      "classes": [
+        "truck",
+        "car"
+      ],
+      "center_dist_px": 1.0,
+      "iou": 0.706
+    },
+    {
+      "sampled_frame_index": 80,
+      "track_ids": [
+        17,
+        19
+      ],
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "center_dist_px": 0.3,
+      "iou": 0.86
+    },
+    {
+      "sampled_frame_index": 81,
+      "track_ids": [
+        17,
+        19
+      ],
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "center_dist_px": 0.3,
+      "iou": 0.875
+    },
+    {
+      "sampled_frame_index": 82,
+      "track_ids": [
+        17,
+        19
+      ],
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "center_dist_px": 0.2,
+      "iou": 0.893
+    },
+    {
+      "sampled_frame_index": 118,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "truck"
+      ],
+      "center_dist_px": 38.6,
+      "iou": 0.133
+    },
+    {
+      "sampled_frame_index": 119,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 36.3,
+      "iou": 0.123
+    },
+    {
+      "sampled_frame_index": 120,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 32.8,
+      "iou": 0.122
+    },
+    {
+      "sampled_frame_index": 122,
+      "track_ids": [
+        3,
+        28
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 33.5,
+      "iou": 0.06
+    },
+    {
+      "sampled_frame_index": 138,
+      "track_ids": [
+        1,
+        27
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 30.7,
+      "iou": 0.07
+    },
+    {
+      "sampled_frame_index": 139,
+      "track_ids": [
+        1,
+        27
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 28.4,
+      "iou": 0.099
+    },
+    {
+      "sampled_frame_index": 140,
+      "track_ids": [
+        1,
+        27
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 26.6,
+      "iou": 0.099
+    },
+    {
+      "sampled_frame_index": 141,
+      "track_ids": [
+        1,
+        27
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 26.2,
+      "iou": 0.098
+    },
+    {
+      "sampled_frame_index": 142,
+      "track_ids": [
+        1,
+        27
+      ],
+      "classes": [
+        "car",
+        "car"
+      ],
+      "center_dist_px": 26.6,
+      "iou": 0.079
+    }
+  ]
+}

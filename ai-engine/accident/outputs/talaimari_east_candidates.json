@@ -1,0 +1,151 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\talaimari_east_stride5.jsonl",
+  "sampled_frames_analyzed": 1021,
+  "filtered_close_interactions": 3,
+  "sustained_stop_events": 6,
+  "correlated_incident_candidates": 2,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [
+    {
+      "sampled_frame_index": 500,
+      "track_ids": [
+        95,
+        98
+      ],
+      "classes": [
+        "car",
+        "person"
+      ],
+      "iou": 0.39,
+      "center_dist_px": 56.3,
+      "associated_stops": [
+        {
+          "track_id": 95,
+          "class": "car",
+          "stop_start_frame": 482,
+          "stop_end_frame": 485,
+          "entry_speed_px_per_step": 4.69,
+          "avg_stopped_speed": 1.04
+        }
+      ],
+      "priority": "high_priority_review",
+      "video_timestamp": "01:23.17"
+    },
+    {
+      "sampled_frame_index": 501,
+      "track_ids": [
+        95,
+        98
+      ],
+      "classes": [
+        "car",
+        "person"
+      ],
+      "iou": 0.309,
+      "center_dist_px": 46.7,
+      "associated_stops": [
+        {
+          "track_id": 95,
+          "class": "car",
+          "stop_start_frame": 482,
+          "stop_end_frame": 485,
+          "entry_speed_px_per_step": 4.69,
+          "avg_stopped_speed": 1.04
+        }
+      ],
+      "priority": "high_priority_review",
+      "video_timestamp": "01:23.33"
+    }
+  ],
+  "sustained_stops": [
+    {
+      "track_id": 32,
+      "class": "person",
+      "stop_start_frame": 204,
+      "stop_end_frame": 207,
+      "entry_speed_px_per_step": 4.68,
+      "avg_stopped_speed": 1.56
+    },
+    {
+      "track_id": 65,
+      "class": "person",
+      "stop_start_frame": 368,
+      "stop_end_frame": 371,
+      "entry_speed_px_per_step": 4.71,
+      "avg_stopped_speed": 1.83
+    },
+    {
+      "track_id": 70,
+      "class": "bus",
+      "stop_start_frame": 355,
+      "stop_end_frame": 358,
+      "entry_speed_px_per_step": 4.44,
+      "avg_stopped_speed": 1.68
+    },
+    {
+      "track_id": 77,
+      "class": "car",
+      "stop_start_frame": 408,
+      "stop_end_frame": 411,
+      "entry_speed_px_per_step": 6.2,
+      "avg_stopped_speed": 2.12
+    },
+    {
+      "track_id": 95,
+      "class": "car",
+      "stop_start_frame": 482,
+      "stop_end_frame": 485,
+      "entry_speed_px_per_step": 4.69,
+      "avg_stopped_speed": 1.04
+    },
+    {
+      "track_id": 165,
+      "class": "bus",
+      "stop_start_frame": 851,
+      "stop_end_frame": 854,
+      "entry_speed_px_per_step": 5.74,
+      "avg_stopped_speed": 1.79
+    }
+  ],
+  "sample_close_interactions": [
+    {
+      "sampled_frame_index": 149,
+      "track_ids": [
+        30,
+        32
+      ],
+      "classes": [
+        "person",
+        "bus"
+      ],
+      "center_dist_px": 61.1,
+      "iou": 0.441
+    },
+    {
+      "sampled_frame_index": 500,
+      "track_ids": [
+        95,
+        98
+      ],
+      "classes": [
+        "car",
+        "person"
+      ],
+      "center_dist_px": 56.3,
+      "iou": 0.39
+    },
+    {
+      "sampled_frame_index": 501,
+      "track_ids": [
+        95,
+        98
+      ],
+      "classes": [
+        "car",
+        "person"
+      ],
+      "center_dist_px": 46.7,
+      "iou": 0.309
+    }
+  ]
+}

@@ -51,3 +51,7 @@ npm-debug.log*
 *.pth
 *.onnx
 *.engine
+# Local datasets, uploaded clips, and SQLite runtime DB
+datasets/
+backend/uploads/
+backend/aeon.db

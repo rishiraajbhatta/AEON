@@ -1,0 +1,20 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\talaimari_ne_stride5.jsonl",
+  "sampled_frames_analyzed": 1022,
+  "filtered_close_interactions": 0,
+  "sustained_stop_events": 1,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 147,
+      "class": "person",
+      "stop_start_frame": 761,
+      "stop_end_frame": 764,
+      "entry_speed_px_per_step": 10.02,
+      "avg_stopped_speed": 1.9
+    }
+  ],
+  "sample_close_interactions": []
+}

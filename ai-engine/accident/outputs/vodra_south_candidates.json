@@ -1,0 +1,36 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\vodra_south_stride5.jsonl",
+  "sampled_frames_analyzed": 721,
+  "filtered_close_interactions": 0,
+  "sustained_stop_events": 3,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "sustained_stops": [
+    {
+      "track_id": 8,
+      "class": "bus",
+      "stop_start_frame": 48,
+      "stop_end_frame": 51,
+      "entry_speed_px_per_step": 4.47,
+      "avg_stopped_speed": 1.19
+    },
+    {
+      "track_id": 87,
+      "class": "bus",
+      "stop_start_frame": 475,
+      "stop_end_frame": 478,
+      "entry_speed_px_per_step": 3.64,
+      "avg_stopped_speed": 1.28
+    },
+    {
+      "track_id": 107,
+      "class": "bus",
+      "stop_start_frame": 523,
+      "stop_end_frame": 526,
+      "entry_speed_px_per_step": 7.38,
+      "avg_stopped_speed": 1.35
+    }
+  ],
+  "sample_close_interactions": []
+}
