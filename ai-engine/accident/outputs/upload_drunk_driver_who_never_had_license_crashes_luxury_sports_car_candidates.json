@@ -3,6 +3,7 @@
   "sampled_frames_analyzed": 171,
   "filtered_close_interactions": 16,
   "sustained_stop_events": 6,
+  "solo_vehicle_anomalies": 0,
   "correlated_incident_candidates": 5,
   "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
   "correlated_candidates": [
@@ -36,6 +37,8 @@
           "avg_stopped_speed": 0.99
         }
       ],
+      "incident_type": "multi_object_collision",
+      "severity_score": 136.65,
       "priority": "high_priority_review"
     },
     {
@@ -68,6 +71,8 @@
           "avg_stopped_speed": 0.99
         }
       ],
+      "incident_type": "multi_object_collision",
+      "severity_score": 136.15,
       "priority": "high_priority_review"
     },
     {
@@ -100,6 +105,8 @@
           "avg_stopped_speed": 0.99
         }
       ],
+      "incident_type": "multi_object_collision",
+      "severity_score": 136.1,
       "priority": "high_priority_review"
     },
     {
@@ -132,6 +139,8 @@
           "avg_stopped_speed": 0.99
         }
       ],
+      "incident_type": "multi_object_collision",
+      "severity_score": 133.0,
       "priority": "high_priority_review"
     },
     {
@@ -156,9 +165,12 @@
           "avg_stopped_speed": 1.27
         }
       ],
+      "incident_type": "multi_object_collision",
+      "severity_score": 123.5,
       "priority": "high_priority_review"
     }
   ],
+  "solo_anomalies": [],
   "sustained_stops": [
     {
       "track_id": 1,
@@ -221,7 +233,8 @@
         "car"
       ],
       "center_dist_px": 17.0,
-      "iou": 0.18
+      "iou": 0.18,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 75,
@@ -234,7 +247,8 @@
         "car"
       ],
       "center_dist_px": 0.4,
-      "iou": 0.758
+      "iou": 0.758,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 76,
@@ -247,7 +261,8 @@
         "car"
       ],
       "center_dist_px": 1.0,
-      "iou": 0.706
+      "iou": 0.706,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 80,
@@ -260,7 +275,8 @@
         "truck"
       ],
       "center_dist_px": 0.3,
-      "iou": 0.86
+      "iou": 0.86,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 81,
@@ -273,7 +289,8 @@
         "truck"
       ],
       "center_dist_px": 0.3,
-      "iou": 0.875
+      "iou": 0.875,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 82,
@@ -286,7 +303,8 @@
         "truck"
       ],
       "center_dist_px": 0.2,
-      "iou": 0.893
+      "iou": 0.893,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 118,
@@ -299,7 +317,8 @@
         "truck"
       ],
       "center_dist_px": 38.6,
-      "iou": 0.133
+      "iou": 0.133,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 119,
@@ -312,7 +331,8 @@
         "car"
       ],
       "center_dist_px": 36.3,
-      "iou": 0.123
+      "iou": 0.123,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 120,
@@ -325,7 +345,8 @@
         "car"
       ],
       "center_dist_px": 32.8,
-      "iou": 0.122
+      "iou": 0.122,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 122,
@@ -338,7 +359,8 @@
         "car"
       ],
       "center_dist_px": 33.5,
-      "iou": 0.06
+      "iou": 0.06,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 138,
@@ -351,7 +373,8 @@
         "car"
       ],
       "center_dist_px": 30.7,
-      "iou": 0.07
+      "iou": 0.07,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 139,
@@ -364,7 +387,8 @@
         "car"
       ],
       "center_dist_px": 28.4,
-      "iou": 0.099
+      "iou": 0.099,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 140,
@@ -377,7 +401,8 @@
         "car"
       ],
       "center_dist_px": 26.6,
-      "iou": 0.099
+      "iou": 0.099,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 141,
@@ -390,7 +415,8 @@
         "car"
       ],
       "center_dist_px": 26.2,
-      "iou": 0.098
+      "iou": 0.098,
+      "incident_type": "multi_object_collision"
     },
     {
       "sampled_frame_index": 142,
@@ -403,7 +429,8 @@
         "car"
       ],
       "center_dist_px": 26.6,
-      "iou": 0.079
+      "iou": 0.079,
+      "incident_type": "multi_object_collision"
     }
   ]
 }
