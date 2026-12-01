@@ -923,44 +923,69 @@ export default function IncidentsPage() {
       )}
 
       <style jsx global>{styles}</style>
-    
-        <section style={{ marginTop: "24px", padding: "16px", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "8px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-            <h2 style={{ fontSize: "14px", letterSpacing: "0.06em", margin: 0 }}>
-              DISPATCHED EMERGENCY ALERTS ({registryNotifications.length})
-            </h2>
-          </div>
-          <div style={{ maxHeight: "320px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px" }}>
-            {registryNotifications.length > 0 ? (
-              registryNotifications.map((item) => (
-                <div
-                  key={item.id}
-                  style={{
-                    padding: "10px 12px",
-                    borderRadius: "6px",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    background: "rgba(255,255,255,0.02)",
-                    fontSize: "12px",
-                  }}
-                >
-                  <div style={{ fontWeight: 600 }}>
-                    #{item.id} ? {item.channel} ? {item.incident_id}
-                  </div>
-                  <div style={{ marginTop: "4px", opacity: 0.9 }}>{item.note}</div>
-                  <div style={{ marginTop: "4px", fontSize: "11px", opacity: 0.65 }}>
-                    {new Date(item.createdAt).toLocaleString()}
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div style={{ fontSize: "12px", opacity: 0.75 }}>
-                No emergency alerts dispatched yet.
-              </div>
-            )}
-          </div>
-        </section>
 
-</main>
+
+      <section
+        style={{
+          marginTop: "24px",
+          padding: "16px",
+          border: "1px solid rgba(148, 163, 184, 0.22)",
+          borderRadius: "8px",
+          background: "rgba(15, 23, 42, 0.65)",
+          clear: "both",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "12px",
+          }}
+        >
+          <h2 style={{ fontSize: "13px", letterSpacing: "0.08em", margin: 0, textTransform: "uppercase" }}>
+            DISPATCHED EMERGENCY ALERTS ({registryNotifications.length})
+          </h2>
+        </div>
+        <div
+          style={{
+            maxHeight: "280px",
+            overflowY: "auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: "8px",
+          }}
+        >
+          {registryNotifications.length > 0 ? (
+            registryNotifications.map((item) => (
+              <div
+                key={item.id}
+                style={{
+                  padding: "10px 12px",
+                  borderRadius: "6px",
+                  border: "1px solid rgba(148, 163, 184, 0.16)",
+                  background: "rgba(2, 6, 23, 0.55)",
+                  fontSize: "12px",
+                }}
+              >
+                <div style={{ fontWeight: 600 }}>
+                  #{item.id} ? {item.channel} ? {item.incident_id}
+                </div>
+                <div style={{ marginTop: "4px", opacity: 0.9 }}>{item.note}</div>
+                <div style={{ marginTop: "4px", fontSize: "11px", opacity: 0.65 }}>
+                  {new Date(item.createdAt).toLocaleString()}
+                </div>
+              </div>
+            ))
+          ) : (
+            <div style={{ fontSize: "12px", opacity: 0.75 }}>
+              No emergency alerts dispatched yet.
+            </div>
+          )}
+        </div>
+      </section>
+
+    </main>
   );
 }
 
