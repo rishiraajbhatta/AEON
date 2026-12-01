@@ -328,6 +328,8 @@ export default function VisionNetworkPage() {
     moment: string | number;
     sampled_frame_index: number | null;
     candidates_count: number;
+    incident_type?: string;
+    crash_signals?: string[];
     screenshot_url: string;
   } | null>(null);
   const [showControls, setShowControls] = useState(false);
@@ -1857,6 +1859,23 @@ export default function VisionNetworkPage() {
                   <div>Moment: {String(uploadResult.moment)}</div>
                   <div>Confidence: {uploadResult.confidence_pct}%</div>
                   <div>Correlated Candidates: {uploadResult.candidates_count}</div>
+                  {uploadResult.crash_detected && uploadResult.incident_type && (
+                    <div>
+                      Incident Type:{" "}
+                      {uploadResult.incident_type === "solo_spin_roll_crash"
+                        ? "Solo Spin / Rollover Crash"
+                        : uploadResult.incident_type === "solo_barrier_or_deflection_crash"
+                        ? "Solo Barrier / Deflection Crash"
+                        : uploadResult.incident_type === "solo_overspeed_crash"
+                        ? "Solo Overspeed Crash"
+                        : "Multi-Object Collision"}
+                    </div>
+                  )}
+                  {uploadResult.crash_detected &&
+                    uploadResult.crash_signals &&
+                    uploadResult.crash_signals.length > 0 && (
+                      <div>Signals: {uploadResult.crash_signals.join(", ")}</div>
+                    )}
                 </div>
               </div>
               <div>
