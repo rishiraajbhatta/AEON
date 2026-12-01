@@ -332,8 +332,11 @@ async def upload_and_detect(
             conf_pct = round(conf_val * 100, 1) if conf_val <= 1.0 else round(conf_val, 1)
         else:
             iou_val = float(top.get("iou") or 0.0)
+            sev_val = float(top.get("severity_score") or 0.0)
+            signals_count = len(top.get("crash_signals") or [])
             stop_bonus = 25.0 if (top.get("associated_stops") or analysis.get("sustained_stop_events")) else 0.0
-            conf_pct = round(min(98.5, max(62.0, 55.0 + iou_val * 300.0 + stop_bonus)), 1)
+            solo_bonus = max(0.0, (sev_val - 85.0) * 0.45) + signals_count * 2.5 if sev_val > 0 else 0.0
+            conf_pct = round(min(98.5, max(62.0, 55.0 + iou_val * 300.0 + stop_bonus + solo_bonus)), 1)
 
         moment_val = top.get("video_timestamp") or top.get("timestamp_sec")
         if not moment_val:
@@ -346,6 +349,8 @@ async def upload_and_detect(
             "moment": moment_val,
             "sampled_frame_index": frame_idx,
             "candidates_count": len(correlated),
+            "incident_type": top.get("incident_type", "multi_object_collision"),
+            "crash_signals": top.get("crash_signals", []),
             "screenshot_url": f"http://127.0.0.1:8000/api/uploads/{snap_name}",
             "disclaimer": "Candidate signal only for human review; not proof of an accident or injury.",
         }
