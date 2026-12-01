@@ -1,0 +1,30 @@
+{
+  "source_jsonl": "D:\\AEON\\ai-engine\\tracking\\outputs\\upload_14615443-uhd_3840_2160_30fps_stride3.jsonl",
+  "sampled_frames_analyzed": 117,
+  "filtered_close_interactions": 0,
+  "sustained_stop_events": 2,
+  "solo_vehicle_anomalies": 0,
+  "correlated_incident_candidates": 0,
+  "disclaimer": "Candidate signals only for human review; not proof of an accident or injury.",
+  "correlated_candidates": [],
+  "solo_anomalies": [],
+  "sustained_stops": [
+    {
+      "track_id": 1,
+      "class": "car",
+      "stop_start_frame": 13,
+      "stop_end_frame": 16,
+      "entry_speed_px_per_step": 2.9,
+      "avg_stopped_speed": 1.6
+    },
+    {
+      "track_id": 2,
+      "class": "car",
+      "stop_start_frame": 14,
+      "stop_end_frame": 17,
+      "entry_speed_px_per_step": 4.61,
+      "avg_stopped_speed": 1.5
+    }
+  ],
+  "sample_close_interactions": []
+}

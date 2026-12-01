@@ -54,6 +54,7 @@ def analyze_jsonl(
     stop_window: int = 25,
     min_entry_speed: float = 1.5,
     enable_solo_anomalies: bool = True,
+    max_duplicate_iou: float = 0.90,
 ) -> None:
     if not jsonl_path.exists():
         raise FileNotFoundError(f"Tracking JSONL not found: {jsonl_path}")
@@ -90,7 +91,8 @@ def analyze_jsonl(
                 has_ped = "person" in (a["class_name"], b["class_name"])
                 req_iou = ped_iou_threshold if has_ped else iou_threshold
                 req_dist = ped_dist_threshold if has_ped else dist_threshold
-                if iou >= req_iou and dist <= req_dist:
+                is_duplicate_box = (not has_ped) and (iou >= max_duplicate_iou) and (dist <= 12.0)
+                if (not is_duplicate_box) and iou >= req_iou and dist <= req_dist:
                     raw_interactions.append(
                         {
                             "sampled_frame_index": f_idx,
