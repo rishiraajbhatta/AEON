@@ -1080,4 +1080,44 @@ const styles = `
 @media(max-width:850px){.ir-sidebar{display:none}.ir-workspace{grid-template-columns:1fr}.ir-list-panel{position:static}.ir-incident-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ir-incident:nth-child(2){border-left:1px solid var(--border)}.ir-metrics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.ir-main{padding:0 12px 16px}.ir-top-actions>span:nth-child(2){display:none}.ir-top-actions{gap:9px}.ir-heading{align-items:flex-start;gap:10px;flex-direction:column}.ir-heading h1{font-size:30px}.ir-metrics{gap:7px}.ir-metric{padding:11px;min-height:100px}.ir-metric strong{font-size:24px}.ir-incident-list{grid-template-columns:1fr}.ir-incident:nth-child(2){border-left:0}.ir-evidence-grid,.ir-info-grid{grid-template-columns:1fr;padding:0 10px}.ir-alert-banner{margin:12px 10px}.ir-detail-top,.ir-panel-head{padding:13px 11px}.ir-evidence-note{padding:9px 10px}.ir-description,.ir-timeline,.ir-review{margin-left:10px;margin-right:10px;padding:11px}.ir-timeline-track{grid-template-columns:1fr;gap:0}.ir-timeline-point{border-top:0;border-left:1px solid #293a3e;padding:0 0 17px 15px}.ir-timeline-point>i{top:2px;left:-4px}.ir-timeline-point.last{padding-bottom:0}.ir-info-grid{gap:7px}.ir-decision-actions button{flex:1}.ir-response-row{align-items:flex-start;flex-direction:column}.ir-response-row button{width:100%}.ir-footer{gap:10px;flex-wrap:wrap}.ir-footer>b{display:none}.ir-modal-visual .ir-evidence-visual{height:220px}}
 @media(prefers-reduced-motion:reduce){.incident-registry *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Prevent Detection Queue badges/text and Evidence images from overflowing or colliding */
+.incident-registry .ir-incident {
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+.incident-registry .ir-incident-top {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.incident-registry .ir-incident > b,
+.incident-registry .ir-location {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.incident-registry .ir-incident-bottom {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.incident-registry .ir-evidence-card {
+  overflow: hidden;
+}
+.incident-registry .ir-evidence-visual {
+  height: auto;
+  min-height: 205px;
+  max-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.incident-registry .ir-evidence-visual img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
 `;
