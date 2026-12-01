@@ -323,6 +323,7 @@ export default function VisionNetworkPage() {
   const [snapshotBust, setSnapshotBust] = useState<number>(0);
   const [uploadResult, setUploadResult] = useState<{
     crash_detected: boolean;
+    incident_id?: string;
     filename: string;
     confidence_pct: number;
     moment: string | number;
@@ -332,6 +333,9 @@ export default function VisionNetworkPage() {
     crash_signals?: string[];
     screenshot_url: string;
   } | null>(null);
+  const [alertChannel, setAlertChannel] = useState<string>("CONTROL_ROOM_DESK");
+  const [isSendingAlert, setIsSendingAlert] = useState<boolean>(false);
+  const [alertStatus, setAlertStatus] = useState<string | null>(null);
   const [showControls, setShowControls] = useState(false);
   const [expandedCamera, setExpandedCamera] = useState(false);
 
@@ -357,7 +361,37 @@ export default function VisionNetworkPage() {
     setIsAnalyzing(false);
   };
 
-  const handleUploadDetect = async () => {
+async function handleSendEmergencyAlert() {
+    if (!uploadResult?.crash_detected) return;
+    const targetId = uploadResult.incident_id || `UPLOAD-${uploadResult.filename.toUpperCase()}`;
+    setIsSendingAlert(true);
+    setAlertStatus(null);
+    try {
+      const sigText = (uploadResult.crash_signals || []).join(", ") || "multi_object_overlap";
+      const res = await fetch(`${API_BASE}/api/incidents/${encodeURIComponent(targetId)}/notify`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          channel: alertChannel,
+          note: `File=${uploadResult.filename} | Moment=${String(uploadResult.moment)} | Confidence=${uploadResult.confidence_pct}% | Type=${uploadResult.incident_type || "crash"} | Signals=${sigText}`,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setAlertStatus(data?.detail || "Failed to log emergency alert.");
+      } else {
+        setAlertStatus(
+          `Alert dispatched (#${data.id}) via ${data.channel} at ${new Date(data.createdAt).toLocaleTimeString()}.`
+        );
+      }
+    } catch {
+      setAlertStatus("Could not reach backend notification endpoint.");
+    } finally {
+      setIsSendingAlert(false);
+    }
+  }
+
+    const handleUploadDetect = async () => {
     if (!uploadFile) {
       setUploadError("Select a video file first.");
       return;
@@ -1877,6 +1911,41 @@ export default function VisionNetworkPage() {
                       <div>Signals: {uploadResult.crash_signals.join(", ")}</div>
                     )}
                 </div>
+                {uploadResult.crash_detected && (
+                  <div
+                    style={{
+                      marginTop: "12px",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      gap: "8px",
+                    }}
+                  >
+                    <select
+                      value={alertChannel}
+                      onChange={(e) => setAlertChannel(e.target.value)}
+                      className="vision-filter"
+                      aria-label="Emergency notification channel"
+                    >
+                      <option value="CONTROL_ROOM_DESK">CONTROL ROOM DESK</option>
+                      <option value="AMBULANCE_DISPATCH">AMBULANCE DISPATCH</option>
+                      <option value="TRAFFIC_POLICE_UNIT">TRAFFIC POLICE UNIT</option>
+                    </select>
+                    <button
+                      type="button"
+                      className="vision-button vision-button-primary"
+                      onClick={handleSendEmergencyAlert}
+                      disabled={isSendingAlert}
+                    >
+                      {isSendingAlert ? "DISPATCHING..." : "DISPATCH EMERGENCY ALERT"}
+                    </button>
+                    {alertStatus && (
+                      <div style={{ width: "100%", fontSize: "11px", color: "#75e8e1", marginTop: "4px" }}>
+                        {alertStatus}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
               <div>
                 <div style={{ fontSize: "11px", color: "#87969a", marginBottom: "6px" }}>
