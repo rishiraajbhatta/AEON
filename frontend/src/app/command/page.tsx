@@ -1215,7 +1215,7 @@ if (
 
       {/* NOTIFICATION POPOVER */}
       {notificationOpen && (
-        <div className="notification-popover">
+        <div className="notification-popover" style={{ maxHeight: "420px", overflowY: "auto" }}>
           <div className="notification-popover-heading">
             <strong>Notifications</strong>
 

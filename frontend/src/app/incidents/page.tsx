@@ -205,6 +205,9 @@ function saveResponses(responses: string[]) {
 
 export default function IncidentsPage() {
   const [incidents, setIncidents] = useState<Incident[]>(initialIncidents);
+  const [registryNotifications, setRegistryNotifications] = useState<
+    Array<{ id: number; incident_id: string; channel: string; note: string; createdAt: string }>
+  >([]);
   const [selectedId, setSelectedId] = useState(initialIncidents[0].id);
   const [filter, setFilter] = useState<(typeof filters)[number]>("ALL");
   const [query, setQuery] = useState("");
@@ -217,6 +220,28 @@ export default function IncidentsPage() {
   const [storageReady, setStorageReady] = useState(false);
 
   // Restore saved decisions/notes and hydrate live AI-engine candidates from FastAPI.
+  useEffect(() => {
+    let active = true;
+    const loadRegistryNotifications = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/notifications?limit=25`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && Array.isArray(data?.notifications)) {
+          setRegistryNotifications(data.notifications);
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+    loadRegistryNotifications();
+    const timer = setInterval(loadRegistryNotifications, 8000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
+
   useEffect(() => {
     const savedResponses = getSavedResponses();
     const savedReviews = getSavedReviews();
@@ -898,7 +923,44 @@ export default function IncidentsPage() {
       )}
 
       <style jsx global>{styles}</style>
-    </main>
+    
+        <section style={{ marginTop: "24px", padding: "16px", border: "1px solid rgba(255,255,255,0.12)", borderRadius: "8px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+            <h2 style={{ fontSize: "14px", letterSpacing: "0.06em", margin: 0 }}>
+              DISPATCHED EMERGENCY ALERTS ({registryNotifications.length})
+            </h2>
+          </div>
+          <div style={{ maxHeight: "320px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "8px" }}>
+            {registryNotifications.length > 0 ? (
+              registryNotifications.map((item) => (
+                <div
+                  key={item.id}
+                  style={{
+                    padding: "10px 12px",
+                    borderRadius: "6px",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(255,255,255,0.02)",
+                    fontSize: "12px",
+                  }}
+                >
+                  <div style={{ fontWeight: 600 }}>
+                    #{item.id} ? {item.channel} ? {item.incident_id}
+                  </div>
+                  <div style={{ marginTop: "4px", opacity: 0.9 }}>{item.note}</div>
+                  <div style={{ marginTop: "4px", fontSize: "11px", opacity: 0.65 }}>
+                    {new Date(item.createdAt).toLocaleString()}
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div style={{ fontSize: "12px", opacity: 0.75 }}>
+                No emergency alerts dispatched yet.
+              </div>
+            )}
+          </div>
+        </section>
+
+</main>
   );
 }
 
