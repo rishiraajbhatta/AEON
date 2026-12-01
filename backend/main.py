@@ -1,7 +1,10 @@
 import json
 import subprocess
+import os
 import sqlite3
 import sys
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
@@ -209,10 +212,63 @@ def update_review(incident_id: str, payload: ReviewUpdateRequest) -> dict:
     }
 
 
+@app.get("/api/notifications")
+def list_notifications(limit: int = 25) -> dict:
+    init_db()
+    safe_limit = max(1, min(200, int(limit)))
+    with sqlite3.connect(DB_PATH) as conn:
+        rows = conn.execute(
+            """
+            SELECT id, incident_id, channel, note, created_at
+            FROM notification_logs
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (safe_limit,),
+        ).fetchall()
+    items = [
+        {
+            "id": r[0],
+            "incident_id": r[1],
+            "channel": r[2],
+            "note": r[3],
+            "createdAt": r[4],
+        }
+        for r in rows
+    ]
+    return {"count": len(items), "notifications": items}
+
+
 @app.post("/api/incidents/{incident_id}/notify")
 def log_notification(incident_id: str, payload: NotifyRequest) -> dict:
     init_db()
     now = datetime.now(timezone.utc).isoformat()
+    webhook_url = (os.environ.get("AEON_EMERGENCY_WEBHOOK_URL") or "").strip()
+    delivery_mode = "local_audit_log"
+    webhook_status: Optional[int] = None
+
+    if webhook_url:
+        try:
+            body = json.dumps(
+                {
+                    "incident_id": incident_id,
+                    "channel": payload.channel,
+                    "note": payload.note,
+                    "dispatched_at": now,
+                }
+            ).encode("utf-8")
+            req = urllib.request.Request(
+                webhook_url,
+                data=body,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                webhook_status = resp.getcode()
+                delivery_mode = "webhook_dispatched"
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            delivery_mode = "local_audit_fallback"
+
     with sqlite3.connect(DB_PATH) as conn:
         cur = conn.execute(
             """
@@ -229,7 +285,9 @@ def log_notification(incident_id: str, payload: NotifyRequest) -> dict:
         "channel": payload.channel,
         "note": payload.note,
         "createdAt": now,
-        "note_disclaimer": "Logged in local AEON prototype; does not dispatch external emergency services.",
+        "deliveryMode": delivery_mode,
+        "webhookStatus": webhook_status,
+        "note_disclaimer": "Logged in local AEON prototype; does not dispatch external emergency services unless AEON_EMERGENCY_WEBHOOK_URL is configured.",
     }
 
 
@@ -342,8 +400,10 @@ async def upload_and_detect(
         if not moment_val:
             moment_val = f"Frame {frame_idx}" if frame_idx is not None else "Crash candidate frame"
 
+        upload_inc_id = f"UPLOAD-{safe_stem.upper()}"
         return {
             "crash_detected": True,
+            "incident_id": upload_inc_id,
             "filename": file.filename,
             "confidence_pct": conf_pct,
             "moment": moment_val,
