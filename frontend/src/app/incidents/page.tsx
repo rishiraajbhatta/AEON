@@ -825,6 +825,49 @@ export default function IncidentsPage() {
           </section>
         </div>
 
+                <section className="ir-detail-panel" style={{ marginTop: "17px" }}>
+          <div className="ir-panel-head">
+            <div>
+              <div className="ir-kicker">EMERGENCY DISPATCH LOG</div>
+              <h2>
+                Dispatched Alerts <small>{registryNotifications.length}</small>
+              </h2>
+            </div>
+            <span className="ir-live">
+              <i /> LIVE SYNC
+            </span>
+          </div>
+          <div style={{ maxHeight: "260px", overflowY: "auto" }}>
+            {registryNotifications.length > 0 ? (
+              registryNotifications.map((item) => (
+                <div
+                  key={item.id}
+                  style={{
+                    padding: "12px 17px",
+                    borderTop: "1px solid rgba(157,192,195,.09)",
+                    display: "grid",
+                    gap: "4px",
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
+                    <strong style={{ fontSize: "12px" }}>
+                      #{item.id} ? {item.channel} ? {item.incident_id}
+                    </strong>
+                    <span className="ir-status resolved">
+                      {new Date(item.createdAt).toLocaleTimeString()}
+                    </span>
+                  </div>
+                  <div style={{ color: "var(--muted)", fontSize: "11px" }}>{item.note}</div>
+                </div>
+              ))
+            ) : (
+              <div style={{ padding: "16px 17px", color: "var(--muted)", fontSize: "11px" }}>
+                No emergency alerts dispatched yet.
+              </div>
+            )}
+          </div>
+        </section>
+
         <footer className="ir-footer">
           <span><Crosshair size={13} /> AEON <small>V 1.0.0 / PROTOTYPE</small></span>
           <span><i /> HUMAN VERIFICATION REQUIRED</span>
@@ -923,68 +966,6 @@ export default function IncidentsPage() {
       )}
 
       <style jsx global>{styles}</style>
-
-
-      <section
-        style={{
-          marginTop: "24px",
-          padding: "16px",
-          border: "1px solid rgba(148, 163, 184, 0.22)",
-          borderRadius: "8px",
-          background: "rgba(15, 23, 42, 0.65)",
-          clear: "both",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "12px",
-          }}
-        >
-          <h2 style={{ fontSize: "13px", letterSpacing: "0.08em", margin: 0, textTransform: "uppercase" }}>
-            DISPATCHED EMERGENCY ALERTS ({registryNotifications.length})
-          </h2>
-        </div>
-        <div
-          style={{
-            maxHeight: "280px",
-            overflowY: "auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: "8px",
-          }}
-        >
-          {registryNotifications.length > 0 ? (
-            registryNotifications.map((item) => (
-              <div
-                key={item.id}
-                style={{
-                  padding: "10px 12px",
-                  borderRadius: "6px",
-                  border: "1px solid rgba(148, 163, 184, 0.16)",
-                  background: "rgba(2, 6, 23, 0.55)",
-                  fontSize: "12px",
-                }}
-              >
-                <div style={{ fontWeight: 600 }}>
-                  #{item.id} ? {item.channel} ? {item.incident_id}
-                </div>
-                <div style={{ marginTop: "4px", opacity: 0.9 }}>{item.note}</div>
-                <div style={{ marginTop: "4px", fontSize: "11px", opacity: 0.65 }}>
-                  {new Date(item.createdAt).toLocaleString()}
-                </div>
-              </div>
-            ))
-          ) : (
-            <div style={{ fontSize: "12px", opacity: 0.75 }}>
-              No emergency alerts dispatched yet.
-            </div>
-          )}
-        </div>
-      </section>
-
     </main>
   );
 }
