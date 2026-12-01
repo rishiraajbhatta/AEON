@@ -187,6 +187,9 @@ export default function CommandPage() {
   const [showCameras, setShowCameras] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [notificationOpen, setNotificationOpen] = useState(false);
+  const [liveNotifications, setLiveNotifications] = useState<
+    Array<{ id: number; incident_id: string; channel: string; note: string; createdAt: string }>
+  >([]);
   const [selectedCamera, setSelectedCamera] = useState<string | null>(null);
 
   const nearbyCameras = useMemo(
@@ -225,6 +228,28 @@ export default function CommandPage() {
         .filter((incident) => incident.distanceMeters <= CAMERA_ASSOCIATION_RADIUS_METERS)
         .sort((a, b) => a.distanceMeters - b.distanceMeters)
     : [];
+
+  useEffect(() => {
+    let active = true;
+    const loadNotifications = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/notifications?limit=15`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && Array.isArray(data?.notifications)) {
+          setLiveNotifications(data.notifications);
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+    loadNotifications();
+    const timer = setInterval(loadNotifications, 8000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedCamera) return;
@@ -1202,27 +1227,32 @@ if (
             </button>
           </div>
 
-          <div className="notification-entry">
-            <span className="notification-entry-icon">
-              <AlertTriangle size={16} />
-            </span>
-
-            <div>
-              <strong>Critical incident detected</strong>
-              <p>Marathahalli Junction · 16:42</p>
+          
+          {liveNotifications.length > 0 ? (
+            liveNotifications.map((item) => (
+              <div className="notification-entry" key={item.id}>
+                <span className="notification-entry-icon">
+                  <AlertTriangle size={16} />
+                </span>
+                <div>
+                  <strong>{item.channel} ? {item.incident_id}</strong>
+                  <p>{item.note}</p>
+                  <p>{new Date(item.createdAt).toLocaleTimeString()}</p>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="notification-entry">
+              <span className="notification-entry-icon">
+                <AlertTriangle size={16} />
+              </span>
+              <div>
+                <strong>No alerts dispatched yet</strong>
+                <p>Dispatch an emergency alert from Vision or Incident Registry to log it here.</p>
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="notification-entry">
-            <span className="notification-entry-icon cyan-icon">
-              <Wifi size={16} />
-            </span>
-
-            <div>
-              <strong>Vision network operational</strong>
-              <p>4 cameras online · 1 on standby</p>
-            </div>
-          </div>
 
           <div className="notification-demo-note">
             Demonstration notifications. No external emergency services are
